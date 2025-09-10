@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="./task.js"></script>
+    <title>Document</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script> -->
+    
+</head>
+<body>
+    <div class="flex justify-evenly" style="width: 100%; margin-top: 150px;">
+        <div class="col">
+            <img src="https://cdn.pixabay.com/photo/2017/03/01/10/03/businessman-2108029_1280.jpg" alt="" width="600px">
+        </div>
+  <div class="col">
+    <form class="max-w-lg mx-auto"  style="border: 1px solid gainsboro; padding: 30px; width:450px; border-radius: 5px;" onsubmit="addEmp(event)">
+  <div class="mb-5">
+    <input type="text" id="Empid" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-white dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Employee ID" required />
+  </div>
+  <div class="mb-5">
+    <input type="text" id="Empname" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-white dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Employee Name" required />
+  </div>
+  <div class="mb-5">
+    <input type="text" id="Empadd" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-white dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Employee Address" required />
+  </div>
+   <div class="mb-5">
+    <input type="text" id="Empdes" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-white dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Employee Designation" required />
+  </div>
+   <div class="mb-5">
+    <input type="text" id="Empexp" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-white dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Employee Experience-Years" required />
+  </div>
+   <div class="mb-5">
+    <input type="number" id="Empsalary" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-white dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Employee Salary" required />
+  </div>
+  <button type="submit"  class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800" style="width: 100%;">Add Employee</button>
+</form></div>
+  <div class="col" style="border-radius: 5px;">
+<form class="max-w-md mx-auto mt-5" onsubmit="searchEmp(event)" style="width: 300px;">   
+    <label for="default-search" class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search</label>
+    <div class="relative">
+        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+            </svg>
+        </div>
+        <input type="search" id="default-search" class="block w-full p-4 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-white dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search EID,Name..." required />
+        <button type="submit" class="text-white absolute end-2.5 bottom-2.5 bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Search</button>
+    </div>
+</form>
+<div>
+    <ul id="result"></ul>
+</div>
+</div>
+</div>
+<script>
+       function addEmp(event){
+        const emp={
+            Eid:document.getElementById('Empid').value,
+            Ename:document.getElementById('Empname').value,
+            address:document.getElementById('Empadd').value,
+            designation:document.getElementById('Empdes').value,
+            Experience:document.getElementById('Empexp').value,
+            Salary:document.getElementById('Empsalary').value
+
+        }
+        console.log(emp);
+       
+        if(emp.Eid==""||emp.Ename==""||emp.address==""||emp.designation==""||emp.Experience==""||emp.Salary=="")
+        {
+            alert('Please fill the form')
+        }
+
+       else{
+             // Fetch existing employees array OR create a new one
+        let employees = JSON.parse(localStorage.getItem("employees")) || [];
+        employees.push(emp);
+         // Save updated array to localStorag
+        localStorage.setItem("employees", JSON.stringify(employees));
+            alert('Details Added')
+        }
+
+    }
+
+
+function searchEmp(event){
+    event.preventDefault(); // prevent reload
+    var id=document.getElementById('default-search').value
+    var employees=JSON.parse(localStorage.getItem('employees'))
+    var result = document.getElementById('result');
+    result.innerHTML = "";
+    var found = employees.filter(emp => emp.Eid === id || emp.Ename.toLowerCase().includes(id.toLowerCase()));
+    if(found.length>0)
+{
+          found.forEach(item =>{
+    var li=document.createElement('li')
+    li.innerHTML=`<div class="mx-auto text-center text-bold fw-5 bg-gray-200 " style="border: 1px solid seashell; border-radius: 5px; padding:20px; margin:10px">
+        <strong>EID:${item.Eid}<br>
+        <strong>Name:${item.Ename}<br>
+        <strong>Address:${item.address}<br>
+        <strong>Designation:${item.designation}<br>
+        <strong>Experience:${item.Experience}years<br>
+        <strong>Salary:${item.Salary}
+        </div>
+`
+    result.appendChild(li)
+})
+}
+else {
+        var li = document.createElement('li');
+        li.textContent = "No employee found!";
+        result.appendChild(li);
+    }
+
+}
+
+</script>
+
+    
+</body>
+</html>
